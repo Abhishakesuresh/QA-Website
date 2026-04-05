@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="TestSphere Dashboard – QA Testing Playground with 20 comprehensive testing modules." />
+  <title>TestSphere – Dashboard</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔬</text></svg>" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/sidebar.css" />
+  <link rel="stylesheet" href="css/modules.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
+</head>
+<body>
+
+<!-- Sidebar Overlay (mobile) -->
+<div id="sidebar-overlay" class="sidebar-overlay" aria-hidden="true"></div>
+
+<!-- Global Loader -->
+<div id="global-loader" role="status" aria-live="polite">
+  <div class="spinner spinner-lg"></div>
+  <p id="global-loader-text">Loading...</p>
+</div>
+
+<!-- Toast Container -->
+<div id="toast-container" aria-live="polite" aria-atomic="false"></div>
+
+<!-- Context Menu -->
+<div id="context-menu" role="menu" aria-label="Context menu"></div>
+
+<!-- ── APP LAYOUT ── -->
+<div class="app-layout">
+
+  <!-- ════ SIDEBAR ════ -->
+  <nav id="sidebar" class="sidebar" role="navigation" aria-label="Main navigation">
+
+    <div class="sidebar-logo">
+      <div class="logo-icon" aria-hidden="true">🔬</div>
+      <div class="logo-text">
+        <h1>TestSphere</h1>
+        <span>Testing Playground</span>
+      </div>
+    </div>
+
+    <div class="sidebar-search">
+      <input type="search" placeholder="Search modules..." aria-label="Search modules" id="module-search" />
+    </div>
+
+    <div class="sidebar-nav" role="list">
+
+      <div class="nav-section">
+        <div class="nav-section-label">Overview</div>
+        <a class="nav-item" data-module="dashboard" href="#dashboard" role="listitem" tabindex="0" aria-label="Dashboard">
+          <span class="nav-icon" aria-hidden="true">📊</span>
+          <span class="nav-label">Dashboard</span>
+        </a>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-label">Core Testing</div>
+        <a class="nav-item" data-module="auth" href="#auth" role="listitem" tabindex="0" aria-label="Authentication Module">
+          <span class="nav-icon" aria-hidden="true">🔑</span>
+          <span class="nav-label">1. Authentication</span>
+        </a>
+        <a class="nav-item" data-module="ui-testing" href="#ui-testing" role="listitem" tabindex="0" aria-label="UI Testing Module">
+          <span class="nav-icon" aria-hidden="true">🖥️</span>
+          <span class="nav-label">2. UI Testing</span>
+        </a>
+        <a class="nav-item" data-module="accessibility" href="#accessibility" role="listitem" tabindex="0" aria-label="Keyboard and Accessibility Module">
+          <span class="nav-icon" aria-hidden="true">♿</span>
+          <span class="nav-label">3. Accessibility</span>
+        </a>
+        <a class="nav-item" data-module="api-testing" href="#api-testing" role="listitem" tabindex="0" aria-label="API Testing Module">
+          <span class="nav-icon" aria-hidden="true">🔌</span>
+          <span class="nav-label">4. API Testing</span>
+          <span class="nav-badge">REST</span>
+        </a>
+        <a class="nav-item" data-module="performance" href="#performance" role="listitem" tabindex="0" aria-label="Performance Testing Module">
+          <span class="nav-icon" aria-hidden="true">⚡</span>
+          <span class="nav-label">5. Performance</span>
+        </a>
+        <a class="nav-item" data-module="security" href="#security" role="listitem" tabindex="0" aria-label="Security Testing Module">
+          <span class="nav-icon" aria-hidden="true">🛡️</span>
+          <span class="nav-label">6. Security</span>
+        </a>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-label">Workflows</div>
+        <a class="nav-item" data-module="e2e-flow" href="#e2e-flow" role="listitem" tabindex="0" aria-label="End to End Flow Module">
+          <span class="nav-icon" aria-hidden="true">🔄</span>
+          <span class="nav-label">7. E2E Flow</span>
+        </a>
+        <a class="nav-item" data-module="payment" href="#payment" role="listitem" tabindex="0" aria-label="Payment Module">
+          <span class="nav-icon" aria-hidden="true">💳</span>
+          <span class="nav-label">8. Payment</span>
+        </a>
+        <a class="nav-item" data-module="file-handling" href="#file-handling" role="listitem" tabindex="0" aria-label="File Handling Module">
+          <span class="nav-icon" aria-hidden="true">📁</span>
+          <span class="nav-label">9. File Handling</span>
+        </a>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-label">Advanced</div>
+        <a class="nav-item" data-module="responsive" href="#responsive" role="listitem" tabindex="0" aria-label="Cross Browser and Responsive Module">
+          <span class="nav-icon" aria-hidden="true">📱</span>
+          <span class="nav-label">10. Responsive</span>
+        </a>
+        <a class="nav-item" data-module="session" href="#session" role="listitem" tabindex="0" aria-label="State and Session Management Module">
+          <span class="nav-icon" aria-hidden="true">🍪</span>
+          <span class="nav-label">11. State & Session</span>
+        </a>
+        <a class="nav-item" data-module="retry" href="#retry" role="listitem" tabindex="0" aria-label="Retry and Async Behavior Module">
+          <span class="nav-icon" aria-hidden="true">🔁</span>
+          <span class="nav-label">12. Retry & Async</span>
+        </a>
+        <a class="nav-item nav-bug" data-module="buggy" href="#buggy" role="listitem" tabindex="0" aria-label="Buggy Scenarios Module">
+          <span class="nav-icon" aria-hidden="true">🐛</span>
+          <span class="nav-label">13. Buggy Scenarios</span>
+        </a>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-label">Data & Infra</div>
+        <a class="nav-item" data-module="database" href="#database" role="listitem" tabindex="0" aria-label="Database and Data Validation Module">
+          <span class="nav-icon" aria-hidden="true">🗄️</span>
+          <span class="nav-label">15. Database</span>
+        </a>
+        <a class="nav-item" data-module="logging" href="#logging" role="listitem" tabindex="0" aria-label="Logging and Monitoring Module">
+          <span class="nav-icon" aria-hidden="true">📋</span>
+          <span class="nav-label">16. Logging</span>
+        </a>
+        <a class="nav-item" data-module="rbac" href="#rbac" role="listitem" tabindex="0" aria-label="Role Based Access Control Module">
+          <span class="nav-icon" aria-hidden="true">🔐</span>
+          <span class="nav-label">17. RBAC</span>
+        </a>
+        <a class="nav-item" data-module="environment" href="#environment" role="listitem" tabindex="0" aria-label="Environment Configuration Module">
+          <span class="nav-icon" aria-hidden="true">⚙️</span>
+          <span class="nav-label">18. Environment</span>
+        </a>
+        <a class="nav-item" data-module="test-data" href="#test-data" role="listitem" tabindex="0" aria-label="Test Data Management Module">
+          <span class="nav-icon" aria-hidden="true">🌱</span>
+          <span class="nav-label">19. Test Data</span>
+        </a>
+        <a class="nav-item" data-module="cicd" href="#cicd" role="listitem" tabindex="0" aria-label="CI CD Simulation Module">
+          <span class="nav-icon" aria-hidden="true">🚀</span>
+          <span class="nav-label">20. CI/CD</span>
+        </a>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-label">Reports</div>
+        <a class="nav-item" data-module="reports" href="#reports" role="listitem" tabindex="0" aria-label="Dashboard and Reporting Module">
+          <span class="nav-icon" aria-hidden="true">📈</span>
+          <span class="nav-label">14. Reports</span>
+        </a>
+      </div>
+
+    </div><!-- /.sidebar-nav -->
+
+    <!-- User card -->
+    <div class="sidebar-footer">
+      <div class="user-card" id="user-card" tabindex="0" role="button" aria-label="User menu">
+        <div class="user-avatar" id="user-avatar" aria-hidden="true">QA</div>
+        <div class="user-info">
+          <div class="user-name" id="user-name">QA Engineer</div>
+          <div class="user-role" id="user-role">user</div>
+        </div>
+      </div>
+    </div>
+
+  </nav><!-- /#sidebar -->
+
+  <!-- ════ MAIN CONTENT ════ -->
+  <div class="main-content" id="main-content">
+
+    <!-- ── Header ── -->
+    <header class="app-header" role="banner">
+      <button class="header-toggle" id="sidebar-toggle" onclick="SidebarManager.toggle()" aria-label="Toggle sidebar" aria-expanded="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <button class="header-toggle" id="mobile-sidebar-toggle" style="display:none" aria-label="Toggle mobile sidebar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+
+      <div class="breadcrumb" aria-label="Breadcrumb">
+        <span style="opacity:0.5">TestSphere</span>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <span id="breadcrumb-current">Dashboard</span>
+      </div>
+
+      <div class="header-actions">
+        <!-- Session Timer -->
+        <div class="session-timer" id="session-timer" aria-label="Session time remaining" title="Session time remaining">
+          <span aria-hidden="true">⏱</span>
+          <span id="session-timer-val">60:00</span>
+        </div>
+
+        <!-- Theme toggle -->
+        <button class="header-icon-btn" id="theme-toggle" onclick="ThemeManager.toggle()" aria-label="Toggle color theme" title="Toggle dark/light theme">☀️</button>
+
+        <!-- Notifications -->
+        <div style="position:relative">
+          <button class="header-icon-btn" id="notif-btn" onclick="toggleNotifications()" aria-label="Notifications" aria-haspopup="true" aria-expanded="false">
+            🔔
+            <span class="notification-badge" id="notif-count" aria-label="3 notifications">3</span>
+          </button>
+          <div class="notification-panel" id="notif-panel" role="dialog" aria-label="Notifications">
+            <div class="notif-header">Notifications <button class="btn btn-ghost btn-sm" onclick="clearNotifications()">Clear all</button></div>
+            <div id="notif-list"></div>
+          </div>
+        </div>
+
+        <!-- Logout -->
+        <button class="btn btn-ghost btn-sm" id="logout-btn" onclick="doLogout()" aria-label="Sign out">Sign Out</button>
+      </div>
+    </header>
+
+    <!-- ── Page Content ── -->
+    <main class="page-body" id="module-content" tabindex="-1" aria-label="Main content">
+      <div class="spinner-page"><div class="spinner spinner-lg"></div></div>
+    </main>
+
+  </div><!-- /#main-content -->
+</div><!-- /.app-layout -->
+
+<!-- All JS -->
+<script src="js/utils.js"></script>
+<script src="js/api-mock.js"></script>
+<script src="js/core.js"></script>
+<!-- Module scripts -->
+<script src="js/modules/dashboard.js"></script>
+<script src="js/modules/auth-module.js"></script>
+<script src="js/modules/ui-testing.js"></script>
+<script src="js/modules/accessibility.js"></script>
+<script src="js/modules/api-testing.js"></script>
+<script src="js/modules/performance.js"></script>
+<script src="js/modules/security.js"></script>
+<script src="js/modules/e2e-flow.js"></script>
+<script src="js/modules/payment.js"></script>
+<script src="js/modules/file-handling.js"></script>
+<script src="js/modules/responsive.js"></script>
+<script src="js/modules/session.js"></script>
+<script src="js/modules/retry.js"></script>
+<script src="js/modules/buggy.js"></script>
+<script src="js/modules/reports.js"></script>
+<script src="js/modules/database.js"></script>
+<script src="js/modules/logging.js"></script>
+<script src="js/modules/rbac.js"></script>
+<script src="js/modules/environment.js"></script>
+<script src="js/modules/test-data.js"></script>
+<script src="js/modules/cicd.js"></script>
+
+<script>
+/* ════ APP INIT ════ */
+(async function init() {
+  ThemeManager.init();
+  if (!Auth.requiresAuth()) return;
+
+  const user = Auth.getUser();
+  if (user) {
+    document.getElementById('user-name').textContent = user.name;
+    document.getElementById('user-role').textContent = user.role.charAt(0).toUpperCase() + user.role.slice(1);
+    const initials = user.name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+    document.getElementById('user-avatar').textContent = initials;
+  }
+
+  // Session timer
+  SessionTimer.start(3600);
+  window.addEventListener('ts:session-timeout', () => {
+    Toast.error('Session Expired', 'You have been automatically signed out.');
+    setTimeout(doLogout, 2000);
+  });
+
+  // Sidebar init
+  SidebarManager.init();
+  // Mobile detection
+  if (window.innerWidth <= 900) {
+    document.getElementById('mobile-sidebar-toggle').style.display = '';
+    document.getElementById('sidebar-toggle').style.display = 'none';
+  }
+
+  // Register all module loaders — use arrow wrappers to preserve `this` context
+  const moduleMap = {
+    dashboard:      (c) => DashboardModule.init(c),
+    auth:           (c) => AuthModule.init(c),
+    'ui-testing':   (c) => UITestingModule.init(c),
+    accessibility:  (c) => AccessibilityModule.init(c),
+    'api-testing':  (c) => APITestingModule.init(c),
+    performance:    (c) => PerformanceModule.init(c),
+    security:       (c) => SecurityModule.init(c),
+    'e2e-flow':     (c) => E2EFlowModule.init(c),
+    payment:        (c) => PaymentModule.init(c),
+    'file-handling':(c) => FileHandlingModule.init(c),
+    responsive:     (c) => ResponsiveModule.init(c),
+    session:        (c) => SessionModule.init(c),
+    retry:          (c) => RetryModule.init(c),
+    buggy:          (c) => BuggyModule.init(c),
+    reports:        (c) => ReportsModule.init(c),
+    database:       (c) => DatabaseModule.init(c),
+    logging:        (c) => LoggingModule.init(c),
+    rbac:           (c) => RBACModule.init(c),
+    environment:    (c) => EnvironmentModule.init(c),
+    'test-data':    (c) => TestDataModule.init(c),
+    cicd:           (c) => CICDModule.init(c),
+  };
+  Object.entries(moduleMap).forEach(([id, loaderFn]) => {
+    Router.register(id, loaderFn);
+  });
+
+  // Nav item click
+  document.querySelectorAll('.nav-item').forEach(item => {
+    item.addEventListener('click', e => {
+      e.preventDefault();
+      Router.navigateTo(item.dataset.module);
+      // Mobile: close sidebar
+      if (window.innerWidth <= 900) {
+        document.getElementById('sidebar').classList.remove('mobile-open');
+        document.getElementById('sidebar-overlay').classList.remove('visible');
+      }
+    });
+    item.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); item.click(); }
+    });
+  });
+
+  // Load initial module from hash or default to dashboard
+  const hash = location.hash.slice(1) || 'dashboard';
+  await Router.navigateTo(moduleMap[hash] ? hash : 'dashboard');
+
+  // Notifications
+  loadNotifications();
+})();
+
+/* ── Logout ── */
+async function doLogout() {
+  try {
+    await fetch('/api/auth/logout', { method: 'POST', headers: Auth.authHeader() });
+  } catch {}
+  Auth.logout();
+  SessionTimer.stop();
+  window.location.href = 'index.html';
+}
+
+/* ── Notifications ── */
+const NOTIFICATIONS = [
+  { icon: '🐛', text: 'New bug scenario added to Module 13', time: '2 min ago', color: '#ef4444' },
+  { icon: '💳', text: 'Payment timeout scenario triggered', time: '15 min ago', color: '#f59e0b' },
+  { icon: '✅', text: 'E2E flow completed successfully', time: '1 hr ago', color: '#10b981' },
+];
+
+function loadNotifications() {
+  const list = document.getElementById('notif-list');
+  if (!list) return;
+  list.innerHTML = NOTIFICATIONS.map(n => `
+    <div class="notif-item">
+      <div class="notif-icon" style="background:${n.color}20">${n.icon}</div>
+      <div>
+        <div class="notif-body">${n.text}</div>
+        <div class="notif-time">${n.time}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleNotifications() {
+  const panel = document.getElementById('notif-panel');
+  const btn = document.getElementById('notif-btn');
+  const isOpen = panel.classList.toggle('open');
+  btn.setAttribute('aria-expanded', isOpen);
+  document.getElementById('notif-count').style.display = 'none';
+}
+
+function clearNotifications() {
+  document.getElementById('notif-list').innerHTML = '<div style="padding:1.5rem;text-align:center;color:var(--text-muted);font-size:0.875rem">No notifications</div>';
+  Toast.info('Cleared', 'All notifications dismissed');
+}
+
+document.addEventListener('click', e => {
+  if (!e.target.closest('#notif-btn') && !e.target.closest('#notif-panel')) {
+    document.getElementById('notif-panel')?.classList.remove('open');
+  }
+});
+
+// Activity log listener → refresh dashboard if active
+window.addEventListener('ts:activity', e => {
+  if (Router.getCurrent() === 'dashboard') {
+    // lightweight refresh of activity widget
+    window.dispatchEvent(new CustomEvent('ts:log-update', { detail: e.detail }));
+  }
+});
+
+// Keyboard shortcut: ? → show shortcuts hint
+document.addEventListener('keydown', e => {
+  if (e.key === '?' && !['INPUT','TEXTAREA'].includes(e.target.tagName)) {
+    Toast.info('Keyboard Shortcuts', 'Try pressing Ctrl+K to search, Esc to close menus');
+  }
+  if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+    e.preventDefault();
+    document.getElementById('module-search')?.focus();
+  }
+});
+</script>
+</body>
+</html>

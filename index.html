@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="TestSphere – Advanced Testing Playground. A comprehensive QA practice platform for UI, API, Security, Performance, and E2E testing." />
+  <title>TestSphere – Login | Advanced Testing Playground</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔬</text></svg>" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body>
+<div class="auth-page" id="auth-page">
+
+  <!-- Animated Background -->
+  <div class="auth-bg" aria-hidden="true">
+    <div class="auth-grid-lines"></div>
+    <div class="auth-bg-orb"></div>
+    <div class="auth-bg-orb"></div>
+    <div class="auth-bg-orb"></div>
+  </div>
+
+  <!-- Auth Container -->
+  <div class="auth-container" role="main">
+
+    <!-- Left: Branding Panel -->
+    <div class="auth-brand" aria-label="TestSphere features">
+      <div class="brand-logo">
+        <div class="brand-logo-icon" aria-hidden="true">🔬</div>
+        <h1>TestSphere<span>Advanced Testing Playground</span></h1>
+      </div>
+
+      <div class="brand-features" role="list">
+        <div class="brand-feature" role="listitem">
+          <div class="brand-feature-icon" style="background:rgba(99,102,241,0.15)">🤖</div>
+          <div class="brand-feature-text">
+            <h4>20 Testing Modules</h4>
+            <p>UI, API, Security, E2E, Performance & more</p>
+          </div>
+        </div>
+        <div class="brand-feature" role="listitem">
+          <div class="brand-feature-icon" style="background:rgba(16,185,129,0.15)">🔌</div>
+          <div class="brand-feature-text">
+            <h4>Live Mock REST APIs</h4>
+            <p>Real JWT auth, status codes, and error scenarios</p>
+          </div>
+        </div>
+        <div class="brand-feature" role="listitem">
+          <div class="brand-feature-icon" style="background:rgba(6,182,212,0.15)">🐛</div>
+          <div class="brand-feature-text">
+            <h4>Intentional Bug Scenarios</h4>
+            <p>Practice finding and reporting real defects</p>
+          </div>
+        </div>
+        <div class="brand-feature" role="listitem">
+          <div class="brand-feature-icon" style="background:rgba(245,158,11,0.15)">📊</div>
+          <div class="brand-feature-text">
+            <h4>Dashboard & Reporting</h4>
+            <p>Track test runs, logs, and transactions</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="brand-stats" role="group" aria-label="Platform statistics">
+        <div>
+          <div class="brand-stat-value" style="color:#818cf8">20+</div>
+          <div class="brand-stat-label">Test Modules</div>
+        </div>
+        <div>
+          <div class="brand-stat-value" style="color:#10b981">50+</div>
+          <div class="brand-stat-label">Scenarios</div>
+        </div>
+        <div>
+          <div class="brand-stat-value" style="color:#06b6d4">100%</div>
+          <div class="brand-stat-label">Frontend</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Form Panel -->
+    <div class="auth-form-panel">
+
+      <!-- Tab Switcher -->
+      <div class="tab-switcher" role="tablist" aria-label="Authentication mode">
+        <button id="tab-login" class="active" role="tab" aria-selected="true" aria-controls="login-form" onclick="switchTab('login')">Sign In</button>
+        <button id="tab-signup" role="tab" aria-selected="false" aria-controls="signup-form" onclick="switchTab('signup')">Sign Up</button>
+      </div>
+
+      <!-- ── LOGIN FORM ── -->
+      <div id="login-form" role="tabpanel" aria-labelledby="tab-login">
+        <div class="auth-form-header">
+          <h2>Welcome back 👋</h2>
+          <p>Sign in to your TestSphere account</p>
+        </div>
+
+        <!-- Lockout banner -->
+        <div class="lockout-banner" id="lockout-banner" role="alert" aria-live="polite">
+          <span>🔒</span>
+          <span id="lockout-text">Account locked. Try again in <strong id="lockout-countdown">30</strong>s.</span>
+        </div>
+
+        <!-- SQL injection warning -->
+        <div class="sqli-warning" id="sqli-warning" role="alert">
+          <strong>⚠️ Security Alert: SQL Injection Detected</strong>
+          This input pattern matches known SQL injection signatures and has been blocked. This is a security feature you can test with TestSphere.
+        </div>
+
+        <form id="login-form-el" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="login-email">
+              Email Address <span class="required" aria-label="required">*</span>
+            </label>
+            <div class="input-with-icon">
+              <span class="input-icon" aria-hidden="true">✉️</span>
+              <input type="email" id="login-email" name="email" class="form-input"
+                     placeholder="qa@testsphere.io" autocomplete="email"
+                     aria-required="true" aria-describedby="email-error" />
+            </div>
+            <div class="form-error" id="email-error" role="alert" aria-live="polite"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="login-password">
+              Password <span class="required" aria-label="required">*</span>
+            </label>
+            <div class="input-wrapper">
+              <input type="password" id="login-password" name="password" class="form-input"
+                     placeholder="Enter your password" autocomplete="current-password"
+                     aria-required="true" aria-describedby="password-error" />
+              <button type="button" class="input-eye-toggle" id="toggle-pw" aria-label="Toggle password visibility">👁️</button>
+            </div>
+            <div class="form-error" id="password-error" role="alert" aria-live="polite"></div>
+          </div>
+
+          <div class="flex items-center justify-between mb-md">
+            <label class="switch" for="remember-me">
+              <input type="checkbox" id="remember-me" name="rememberMe" />
+              <div class="switch-track"><div class="switch-thumb"></div></div>
+              <span class="switch-label">Remember me</span>
+            </label>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="Toast.info('Not Implemented', 'Password reset is a scenario to test — the link does nothing intentionally!')">Forgot password?</button>
+          </div>
+
+          <div class="attempt-counter" id="attempt-counter"></div>
+
+          <button type="submit" class="btn btn-primary" id="login-btn" style="width:100%;margin-top:0.5rem" aria-label="Sign in to TestSphere">
+            <span id="login-btn-text">Sign In</span>
+            <span id="login-spinner" class="spinner" style="display:none" aria-hidden="true"></span>
+          </button>
+        </form>
+
+        <div class="divider-text mt-md"><span>Quick Login Credentials</span></div>
+        <div class="grid grid-2 gap-sm mt-sm">
+          <button class="btn btn-ghost btn-sm" onclick="fillCreds('admin@testsphere.io','Admin@123')" id="quick-admin" aria-label="Fill admin credentials">
+            🛡️ Admin Demo
+          </button>
+          <button class="btn btn-ghost btn-sm" onclick="fillCreds('qa@testsphere.io','Test@1234')" id="quick-qa" aria-label="Fill QA user credentials">
+            🧪 QA User Demo
+          </button>
+        </div>
+      </div>
+
+      <!-- ── SIGNUP FORM ── -->
+      <div id="signup-form" style="display:none" role="tabpanel" aria-labelledby="tab-signup">
+        <div class="auth-form-header">
+          <h2>Create account 🚀</h2>
+          <p>Join TestSphere and start practicing QA</p>
+        </div>
+
+        <form id="signup-form-el" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="signup-name">Full Name <span class="required">*</span></label>
+            <div class="input-with-icon">
+              <span class="input-icon" aria-hidden="true">👤</span>
+              <input type="text" id="signup-name" class="form-input" placeholder="Alex Johnson" autocomplete="name" aria-required="true" aria-describedby="signup-name-error" />
+            </div>
+            <div class="form-error" id="signup-name-error" role="alert" aria-live="polite"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="signup-email">Email Address <span class="required">*</span></label>
+            <div class="input-with-icon">
+              <span class="input-icon" aria-hidden="true">✉️</span>
+              <input type="email" id="signup-email" class="form-input" placeholder="you@example.com" autocomplete="email" aria-required="true" aria-describedby="signup-email-error" />
+            </div>
+            <div class="form-error" id="signup-email-error" role="alert" aria-live="polite"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="signup-password">Password <span class="required">*</span></label>
+            <div class="input-wrapper">
+              <input type="password" id="signup-password" class="form-input" placeholder="8+ chars, uppercase, number, symbol" autocomplete="new-password" aria-required="true" aria-describedby="signup-pw-error" />
+              <button type="button" class="input-eye-toggle" onclick="togglePw('signup-password', this)" aria-label="Toggle password visibility">👁️</button>
+            </div>
+            <div class="password-strength" id="pw-strength-bars" aria-hidden="true">
+              <div class="strength-bar" id="sb1"></div>
+              <div class="strength-bar" id="sb2"></div>
+              <div class="strength-bar" id="sb3"></div>
+            </div>
+            <div class="strength-label" id="pw-strength-label" aria-live="polite"></div>
+            <div class="form-error" id="signup-pw-error" role="alert" aria-live="polite"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="signup-confirm">Confirm Password <span class="required">*</span></label>
+            <div class="input-wrapper">
+              <input type="password" id="signup-confirm" class="form-input" placeholder="Repeat your password" autocomplete="new-password" aria-required="true" aria-describedby="signup-confirm-error" />
+              <button type="button" class="input-eye-toggle" onclick="togglePw('signup-confirm', this)" aria-label="Toggle confirm password visibility">👁️</button>
+            </div>
+            <div class="form-error" id="signup-confirm-error" role="alert" aria-live="polite"></div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="signup-btn" style="width:100%">
+            <span id="signup-btn-text">Create Account</span>
+            <span id="signup-spinner" class="spinner" style="display:none"></span>
+          </button>
+        </form>
+      </div>
+
+    </div><!-- /.auth-form-panel -->
+  </div><!-- /.auth-container -->
+</div><!-- /.auth-page -->
+
+<!-- Toast Container -->
+<div id="toast-container" aria-live="polite" aria-atomic="false"></div>
+
+<script src="js/utils.js"></script>
+<script src="js/api-mock.js"></script>
+<script src="js/core.js"></script>
+<script>
+  /* ── Init ── */
+  ThemeManager.init();
+  if (Auth.isLoggedIn()) window.location.href = 'app.html';
+
+  /* ── Tab Switch ── */
+  function switchTab(tab) {
+    document.getElementById('login-form').style.display = tab === 'login' ? '' : 'none';
+    document.getElementById('signup-form').style.display = tab === 'signup' ? '' : 'none';
+    document.getElementById('tab-login').classList.toggle('active', tab === 'login');
+    document.getElementById('tab-signup').classList.toggle('active', tab === 'signup');
+    document.getElementById('tab-login').setAttribute('aria-selected', tab === 'login');
+    document.getElementById('tab-signup').setAttribute('aria-selected', tab === 'signup');
+  }
+
+  /* ── Toggle PW visibility ── */
+  function togglePw(inputId, btn) {
+    const input = document.getElementById(inputId);
+    if (!input) return;
+    const isHidden = input.type === 'password';
+    input.type = isHidden ? 'text' : 'password';
+    btn.textContent = isHidden ? '🙈' : '👁️';
+    btn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+  }
+
+  document.getElementById('toggle-pw').addEventListener('click', function() {
+    togglePw('login-password', this);
+  });
+
+  /* ── Quick fill ── */
+  function fillCreds(email, pw) {
+    document.getElementById('login-email').value = email;
+    document.getElementById('login-password').value = pw;
+    Toast.info('Credentials Filled', `Using ${email}`);
+  }
+
+  /* ── Password strength ── */
+  document.getElementById('signup-password').addEventListener('input', function() {
+    const { level, score } = Utils.passwordStrength(this.value);
+    const bars = ['sb1','sb2','sb3'];
+    bars.forEach((id, i) => {
+      const el = document.getElementById(id);
+      el.className = 'strength-bar';
+      if (level === 'weak'   && i < 1) el.classList.add('weak');
+      if (level === 'medium' && i < 2) el.classList.add('medium');
+      if (level === 'strong' && i < 3) el.classList.add('strong');
+    });
+    const label = document.getElementById('pw-strength-label');
+    if (this.value) {
+      label.className = `strength-label ${level}`;
+      label.textContent = level === 'weak' ? 'Weak password' : level === 'medium' ? 'Good password' : 'Strong password';
+    } else {
+      label.textContent = '';
+    }
+  });
+
+  /* ── Field validation helpers ── */
+  const setError = (id, msg) => {
+    const el = document.getElementById(id);
+    const input = document.getElementById(id.replace('-error','').replace('signup-','signup-').replace('email-','login-email').replace('password-','login-password'));
+    if (el) el.textContent = msg;
+    if (input && msg) input.classList.add('is-error');
+    else if (input) input.classList.remove('is-error');
+  };
+  const clearErrors = (...ids) => ids.forEach(id => setError(id, ''));
+
+  /* ── LOGIN ── */
+  const loginForm = document.getElementById('login-form-el');
+  loginForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    clearErrors('email-error', 'password-error');
+    const email = document.getElementById('login-email').value.trim();
+    const pw    = document.getElementById('login-password').value;
+    const remember = document.getElementById('remember-me').checked;
+    let valid = true;
+
+    if (!email) { setError('email-error', '⚠ Email is required'); valid = false; }
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setError('email-error', '⚠ Enter a valid email address'); valid = false; }
+    if (!pw) { setError('password-error', '⚠ Password is required'); valid = false; }
+    if (!valid) return;
+
+    // Check SQLi
+    if (Utils.isSQLInjection(email) || Utils.isSQLInjection(pw)) {
+      document.getElementById('sqli-warning').classList.add('visible');
+      return;
+    } else {
+      document.getElementById('sqli-warning').classList.remove('visible');
+    }
+
+    const btn = document.getElementById('login-btn');
+    const btnText = document.getElementById('login-btn-text');
+    const spinner = document.getElementById('login-spinner');
+    btn.disabled = true; btnText.textContent = 'Signing in...'; spinner.style.display = '';
+
+    const result = await Auth.login(email, pw, remember);
+    btn.disabled = false; btnText.textContent = 'Sign In'; spinner.style.display = 'none';
+
+    if (result.ok) {
+      Toast.success('Welcome back!', result.data.data.user.name);
+      setTimeout(() => { window.location.href = 'app.html'; }, 600);
+    } else {
+      const d = result.data;
+      if (result.status === 429) {
+        document.getElementById('lockout-banner').classList.add('visible');
+        let secs = d.lockedFor || 30;
+        document.getElementById('lockout-countdown').textContent = secs;
+        const interval = setInterval(() => {
+          secs--;
+          document.getElementById('lockout-countdown').textContent = secs;
+          if (secs <= 0) { clearInterval(interval); document.getElementById('lockout-banner').classList.remove('visible'); }
+        }, 1000);
+        Toast.error('Account Locked', d.message);
+      } else {
+        setError('password-error', '⚠ ' + (d.message || 'Invalid credentials'));
+        if (d.attemptsRemaining !== undefined) {
+          const counter = document.getElementById('attempt-counter');
+          counter.textContent = `${d.attemptsRemaining} attempt${d.attemptsRemaining !== 1 ? 's' : ''} remaining before lockout`;
+          counter.className = `attempt-counter ${d.attemptsRemaining === 1 ? 'danger' : 'warning'}`;
+        }
+        Toast.error('Login Failed', d.message);
+        document.getElementById('login-password').classList.add('is-error');
+        document.getElementById('login-password').value = '';
+      }
+    }
+  });
+
+  /* ── SIGNUP ── */
+  const signupForm = document.getElementById('signup-form-el');
+  signupForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    clearErrors('signup-name-error', 'signup-email-error', 'signup-pw-error', 'signup-confirm-error');
+
+    const name    = document.getElementById('signup-name').value.trim();
+    const email   = document.getElementById('signup-email').value.trim();
+    const pw      = document.getElementById('signup-password').value;
+    const confirm = document.getElementById('signup-confirm').value;
+    let valid = true;
+
+    if (!name)  { setError('signup-name-error', '⚠ Name is required'); valid = false; }
+    if (!email) { setError('signup-email-error', '⚠ Email is required'); valid = false; }
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setError('signup-email-error', '⚠ Invalid email'); valid = false; }
+    if (!pw)    { setError('signup-pw-error', '⚠ Password is required'); valid = false; }
+    else if (Utils.passwordStrength(pw).level === 'weak') { setError('signup-pw-error', '⚠ Password too weak'); valid = false; }
+    if (pw !== confirm) { setError('signup-confirm-error', '⚠ Passwords do not match'); valid = false; }
+    if (!valid) return;
+
+    const btn = document.getElementById('signup-btn');
+    const btnText = document.getElementById('signup-btn-text');
+    const spinner = document.getElementById('signup-spinner');
+    btn.disabled = true; btnText.textContent = 'Creating...'; spinner.style.display = '';
+
+    const result = await Auth.signup(name, email, pw, confirm);
+    btn.disabled = false; btnText.textContent = 'Create Account'; spinner.style.display = 'none';
+
+    if (result.ok) {
+      Toast.success('Account Created!', 'Please sign in to continue');
+      setTimeout(() => switchTab('login'), 1000);
+      document.getElementById('login-email').value = email;
+    } else {
+      const errors = result.data.errors || [];
+      errors.forEach(err => {
+        const map = { name: 'signup-name-error', email: 'signup-email-error', password: 'signup-pw-error', confirmPassword: 'signup-confirm-error' };
+        if (map[err.field]) setError(map[err.field], '⚠ ' + err.message);
+      });
+      if (!errors.length) Toast.error('Signup Failed', result.data.message);
+    }
+  });
+
+  /* ── Test SQLi ── */
+  document.getElementById('login-email').addEventListener('input', function() {
+    if (Utils.isSQLInjection(this.value)) document.getElementById('sqli-warning').classList.add('visible');
+    else document.getElementById('sqli-warning').classList.remove('visible');
+  });
+</script>
+</body>
+</html>
